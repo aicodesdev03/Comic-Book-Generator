@@ -22,6 +22,7 @@ import {
   Eye,
   Shield,
   ArrowRight,
+  Lock,
 } from "lucide-react";
 
 /* ── Colour helpers ───────────────────────────────────── */
@@ -527,6 +528,88 @@ export default function App() {
   };
 
   /* ─────────────────────────────────────────────────────── */
+  /*  COMMON NAVBAR COMPONENT                                */
+  /* ─────────────────────────────────────────────────────── */
+  const renderNavbar = () => (
+    <nav style={{
+      position: "sticky", top: 0, zIndex: 100,
+      borderBottom: "1px solid var(--border-color)",
+      background: "rgba(255, 255, 255, 0.9)", backdropFilter: "blur(16px)",
+      padding: "16px 24px",
+    }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        {/* Brand Logo */}
+        <div style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }} onClick={() => setView("home")}>
+          <div style={{ width: 32, height: 32, background: "var(--primary)", borderRadius: 8, display: "flex", justifyContent: "center", alignItems: "center", color: "#fff" }}>
+            <Zap size={18} />
+          </div>
+          <h1 style={{ fontSize: 22, fontWeight: 900, fontFamily: "var(--font-display)", color: "var(--text-heading)", letterSpacing: "-0.5px", margin: 0 }}>ComicMind AI</h1>
+        </div>
+        
+        {/* Center Links */}
+        <div style={{ display: "flex", gap: 32, alignItems: "center" }} className="nav-links">
+          <a href="#" onClick={(e) => { e.preventDefault(); setView("home"); }} style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", textDecoration: "none", cursor: "pointer" }}>Home</a>
+          <a href="#" onClick={(e) => { e.preventDefault(); setView("upload"); }} style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", textDecoration: "none", cursor: "pointer" }}>Upload</a>
+          <a href="#" onClick={(e) => { e.preventDefault(); setView("contact"); }} style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", textDecoration: "none", cursor: "pointer" }}>Contact</a>
+        </div>
+
+        {/* Right Actions */}
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }} className="no-print">
+          {token ? (
+            <>
+              {view !== "home" && (
+                <button className={`cyber-btn secondary ${view === "lore" ? "active" : ""}`}
+                  style={{ padding: "8px 14px", fontSize: 13, borderRadius: 8, borderColor: "var(--border-color)", color: "var(--text-muted)", fontWeight: 600, marginRight: 8 }}
+                  onClick={() => setView(view === "lore" ? "dashboard" : "lore")}>
+                  <Database size={14} style={{ marginRight: 6 }} />
+                  Qdrant Lore Memory
+                </button>
+              )}
+              {view === "home" && (
+                <button className="cyber-btn" style={{ padding: "10px 20px", fontSize: 13, borderRadius: 8 }} onClick={() => setView("dashboard")}>
+                  Studio Dashboard
+                </button>
+              )}
+              {view !== "home" && (
+                <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--text-heading)", fontSize: 13, fontWeight: 600, background: "var(--bg-input)", border: "1px solid var(--border-color)", padding: "7px 12px", borderRadius: 8 }}>
+                  <User size={14} style={{ color: "var(--primary)" }} /> {username}
+                </div>
+              )}
+              <button onClick={logout} title="Sign Out"
+                style={{ background: "#F3F4F6", border: "1px solid var(--border-color)", color: "var(--text-muted)", padding: 8, borderRadius: 8, cursor: "pointer", display: "flex", alignItems: "center" }}>
+                <LogOut size={16} />
+              </button>
+            </>
+          ) : (
+            <>
+              {view === "auth" && authMode === "register" && (
+                <button style={{ background: "transparent", border: "none", color: "var(--text-muted)", padding: "10px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer" }} onClick={() => goToAuth("login")}>
+                  Log in
+                </button>
+              )}
+              {view === "auth" && authMode === "login" && (
+                <button className="cyber-btn" style={{ padding: "10px 20px", fontSize: 13, borderRadius: 8 }} onClick={() => goToAuth("register")}>
+                  Start Creating Free
+                </button>
+              )}
+              {view !== "auth" && (
+                <>
+                  <button style={{ background: "transparent", border: "none", color: "var(--text-muted)", padding: "10px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer" }} onClick={() => goToAuth("login")}>
+                    Log in
+                  </button>
+                  <button className="cyber-btn" style={{ padding: "10px 20px", fontSize: 13, borderRadius: 8 }} onClick={() => goToAuth("register")}>
+                    Start Creating Free
+                  </button>
+                </>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
+
+  /* ─────────────────────────────────────────────────────── */
   /*  USE CASES & CAPABILITIES FOR HOME PAGE                 */
   /* ─────────────────────────────────────────────────────── */
   const useCases = [
@@ -556,50 +639,7 @@ export default function App() {
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
 
       {/* ── Navbar ─────────────────────────────── */}
-      <nav style={{
-        position: "sticky", top: 0, zIndex: 100,
-        borderBottom: "1px solid var(--border-color)",
-        background: "rgba(255, 255, 255, 0.9)", backdropFilter: "blur(16px)",
-        padding: "16px 24px",
-      }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }} onClick={() => setView("home")}>
-            <div style={{ width: 32, height: 32, background: "var(--primary)", borderRadius: 8, display: "flex", justifyContent: "center", alignItems: "center", color: "#fff" }}>
-              <Zap size={18} />
-            </div>
-            <h1 style={{ fontSize: 22, fontWeight: 900, fontFamily: "var(--font-display)", color: "var(--text-heading)", letterSpacing: "-0.5px", margin: 0 }}>ComicMind AI</h1>
-          </div>
-          
-          <div style={{ display: "flex", gap: 32, alignItems: "center" }} className="nav-links">
-            <a href="#how-it-works" style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", textDecoration: "none", cursor: "pointer" }}>How It Works</a>
-            <a href="#use-cases" style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", textDecoration: "none", cursor: "pointer" }}>Use Cases</a>
-            <a href="#capabilities" style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", textDecoration: "none", cursor: "pointer" }}>Capabilities</a>
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            {token ? (
-              <>
-                <button className="cyber-btn" style={{ padding: "10px 20px", fontSize: 13, borderRadius: 8 }} onClick={() => setView("dashboard")}>
-                  Studio Dashboard
-                </button>
-                <button onClick={logout} title="Sign Out"
-                  style={{ background: "#F3F4F6", border: "1px solid var(--border-color)", color: "var(--text-muted)", padding: 8, borderRadius: 8, cursor: "pointer", display: "flex", alignItems: "center" }}>
-                  <LogOut size={16} />
-                </button>
-              </>
-            ) : (
-              <>
-                <button style={{ background: "transparent", border: "none", color: "var(--text-muted)", padding: "10px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer" }} onClick={() => goToAuth("login")}>
-                  Log in
-                </button>
-                <button className="cyber-btn" style={{ padding: "10px 20px", fontSize: 13, borderRadius: 8 }} onClick={() => goToAuth("register")}>
-                  Start Creating Free
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-      </nav>
+      {renderNavbar()}
 
       {/* ── Hero Section ──────────────────────── */}
       <section style={{
@@ -886,73 +926,202 @@ export default function App() {
   );
 
   /* ─────────────────────────────────────────────────────── */
+  /*  CONTACT VIEW                                           */
+  /* ─────────────────────────────────────────────────────── */
+  if (view === "contact") return (
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "var(--bg-warm)" }}>
+      {renderNavbar()}
+      <div style={{ flexGrow: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 24px" }}>
+        <div style={{ background: "#fff", padding: "60px 48px", borderRadius: 32, boxShadow: "var(--shadow-lg)", maxWidth: 600, width: "100%", border: "1px solid var(--border-color)" }}>
+          <h2 style={{ fontSize: 36, fontWeight: 900, color: "var(--text-heading)", fontFamily: "var(--font-display)", marginBottom: 16 }}>Contact Us</h2>
+          <p style={{ fontSize: 16, color: "var(--text-muted)", marginBottom: 32 }}>We'd love to hear from you. Please fill out the form below.</p>
+          <form style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <div>
+              <label style={{ fontSize: 12, fontWeight: 700, color: "var(--text-heading)", marginBottom: 8, display: "block" }}>NAME</label>
+              <input type="text" style={{ ...inputStyle, padding: "14px 16px", borderRadius: 12, background: "var(--bg-input)", border: "none", width: "100%" }} placeholder="Your name" />
+            </div>
+            <div>
+              <label style={{ fontSize: 12, fontWeight: 700, color: "var(--text-heading)", marginBottom: 8, display: "block" }}>EMAIL</label>
+              <input type="email" style={{ ...inputStyle, padding: "14px 16px", borderRadius: 12, background: "var(--bg-input)", border: "none", width: "100%" }} placeholder="Your email address" />
+            </div>
+            <div>
+              <label style={{ fontSize: 12, fontWeight: 700, color: "var(--text-heading)", marginBottom: 8, display: "block" }}>MESSAGE</label>
+              <textarea style={{ ...inputStyle, padding: "16px", borderRadius: 12, background: "var(--bg-input)", border: "none", width: "100%", minHeight: 120 }} placeholder="How can we help?" />
+            </div>
+            <button className="cyber-btn" type="button" style={{ padding: "16px", fontSize: 16, borderRadius: 12, marginTop: 8 }}>
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+
+  /* ─────────────────────────────────────────────────────── */
+  /*  UPLOAD VIEW                                            */
+  /* ─────────────────────────────────────────────────────── */
+  if (view === "upload") return (
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "var(--bg-warm)" }}>
+      {renderNavbar()}
+      <div style={{ flexGrow: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 24px" }}>
+        <div style={{ background: "#fff", padding: "60px 48px", borderRadius: 32, boxShadow: "var(--shadow-lg)", maxWidth: 600, width: "100%", border: "1px solid var(--border-color)" }}>
+          <h2 style={{ fontSize: 36, fontWeight: 900, color: "var(--text-heading)", fontFamily: "var(--font-display)", marginBottom: 16 }}>Upload Document</h2>
+          <p style={{ fontSize: 16, color: "var(--text-muted)", marginBottom: 32 }}>Upload your script or outline to get started.</p>
+          <form onSubmit={(e) => { e.preventDefault(); if(token) setView("dashboard"); else { setAuthView("login"); setView("auth"); } }} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <div>
+              <label style={{ fontSize: 12, fontWeight: 700, color: "var(--text-heading)", marginBottom: 8, display: "block" }}>PROJECT NAME</label>
+              <input type="text" style={{ ...inputStyle, padding: "14px 16px", borderRadius: 12, background: "var(--bg-input)", border: "none", width: "100%" }} placeholder="My Awesome Comic" />
+            </div>
+            <div style={{ 
+              border: "2px dashed var(--border-color)", 
+              borderRadius: 16, 
+              padding: "40px 24px", 
+              textAlign: "center", 
+              background: "var(--bg-input)", 
+              cursor: "pointer",
+              position: "relative"
+            }}>
+              <input type="file" style={{ position: "absolute", inset: 0, opacity: 0, cursor: "pointer" }} />
+              <div style={{ width: 56, height: 56, background: "#fff", borderRadius: "50%", display: "flex", justifyContent: "center", alignItems: "center", margin: "0 auto 16px", boxShadow: "var(--shadow-sm)", border: "1px solid var(--border-color)", color: "var(--primary)" }}>
+                <Upload size={24} />
+              </div>
+              <div style={{ fontSize: 15, fontWeight: "700", color: "var(--text-heading)", marginBottom: 6 }}>Drag & Drop File Here</div>
+              <span style={{ fontSize: 13, color: "var(--text-muted)" }}>or click to browse files</span>
+            </div>
+            <button className="cyber-btn" type="submit" style={{ padding: "16px", fontSize: 16, borderRadius: 12, marginTop: 8 }}>
+              Continue to Studio
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+
+  /* ─────────────────────────────────────────────────────── */
   /*  AUTH VIEWS (Login / Register)                          */
   /* ─────────────────────────────────────────────────────── */
   if (view === "auth" && !token) return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      {/* Mini Navbar */}
-      <nav style={{
-        position: "sticky", top: 0, zIndex: 100,
-        borderBottom: "1px solid var(--border-color)",
-        background: "rgba(255, 255, 255, 0.9)", backdropFilter: "blur(16px)",
-        padding: "16px 24px",
-      }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }} onClick={() => setView("home")}>
-            <ArrowLeft size={16} style={{ color: "var(--secondary)" }} />
-            <h1 className="glitch-text" style={{ fontSize: 22, color: "var(--secondary)", letterSpacing: "1px" }}>AniComic AI</h1>
+      {/* Navbar */}
+      {renderNavbar()}
+
+      <div className="auth-split">
+        {/* Left Side: Auth Form */}
+        <div className="auth-form-col" style={{ background: "var(--bg-dark)", alignItems: "flex-start", paddingTop: "8vh" }}>
+          <div style={{ width: "100%", maxWidth: 420, margin: "0 auto" }}>
+            
+            <h2 style={{ fontSize: 28, fontWeight: 900, color: "var(--text-heading)", fontFamily: "var(--font-display)", letterSpacing: "-0.5px", marginBottom: 8, textTransform: "uppercase", textAlign: "center" }}>
+              {authView === "login" ? "Login" : "Register"}
+            </h2>
+            <p style={{ color: "var(--text-muted)", fontSize: 14, marginBottom: 32, textAlign: "center" }}>
+              {authView === "login" ? "How to i get started lorem ipsum dolor at?" : "Create an account to start generating manga."}
+            </p>
+
+            <form onSubmit={(e) => {
+              handleAuth(e);
+            }} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              {authView === "register" && (
+                <div style={{ position: "relative" }}>
+                  <User size={18} style={{ position: "absolute", left: 16, top: 15, color: "var(--text-muted)" }} />
+                  <input style={{...inputStyle, padding: "14px 16px 14px 44px", borderRadius: 12, background: "var(--bg-input)", border: "none"}} type="text" placeholder="Username" value={userIn}
+                    onChange={e => setUserIn(e.target.value)} required />
+                </div>
+              )}
+              <div style={{ position: "relative" }}>
+                <User size={18} style={{ position: "absolute", left: 16, top: 15, color: "var(--text-muted)" }} />
+                <input style={{...inputStyle, padding: "14px 16px 14px 44px", borderRadius: 12, background: "var(--bg-input)", border: "none"}} type="email" placeholder="Email Address" value={emailIn}
+                  onChange={e => setEmailIn(e.target.value)} required />
+              </div>
+              <div style={{ position: "relative" }}>
+                <Lock size={18} style={{ position: "absolute", left: 16, top: 15, color: "var(--text-muted)" }} />
+                <input style={{...inputStyle, padding: "14px 16px 14px 44px", borderRadius: 12, background: "var(--bg-input)", border: "none"}} type="password" placeholder="Password" value={passIn}
+                  onChange={e => setPassIn(e.target.value)} required />
+              </div>
+              
+              {authErr && <div style={{ background: "var(--primary-soft)", color: "var(--primary)", padding: "10px 14px", borderRadius: 8, fontSize: 13, textAlign: "center", fontWeight: "600", border: "1px solid rgba(255,69,69,0.2)" }}>{authErr}</div>}
+              
+              <button className="cyber-btn" style={{ width: "100%", marginTop: 8, padding: 16, fontSize: 15, borderRadius: 12, display: "flex", justifyContent: "center" }} type="submit">
+                {authView === "login" ? "Login Now" : "Register Now"}
+              </button>
+            </form>
+
+            <div style={{ display: "flex", alignItems: "center", margin: "32px 0", gap: 16 }}>
+              <div style={{ flex: 1, height: 1, background: "var(--border-color)" }} />
+              <span style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 600 }}>Login with Others</span>
+              <div style={{ flex: 1, height: 1, background: "var(--border-color)" }} />
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <button style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, width: "100%", padding: 14, borderRadius: 12, border: "1px solid var(--border-color)", background: "#fff", cursor: "pointer", fontSize: 14, fontWeight: 600, color: "var(--text-heading)", boxShadow: "var(--shadow-xs)" }} type="button">
+                 <div style={{ width: 20, height: 20, borderRadius: "50%", background: "#EA4335", display: "flex", justifyContent: "center", alignItems: "center", color: "#fff", fontSize: 12, fontWeight: "bold" }}>G</div>
+                 Login with Google
+              </button>
+              <button style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, width: "100%", padding: 14, borderRadius: 12, border: "1px solid var(--border-color)", background: "#fff", cursor: "pointer", fontSize: 14, fontWeight: 600, color: "var(--text-heading)", boxShadow: "var(--shadow-xs)" }} type="button">
+                 <div style={{ width: 20, height: 20, borderRadius: "50%", background: "#1877F2", display: "flex", justifyContent: "center", alignItems: "center", color: "#fff", fontSize: 12, fontWeight: "bold" }}>f</div>
+                 Login with Facebook
+              </button>
+            </div>
+
+            <p style={{ marginTop: 32, textAlign: "center", fontSize: 14, color: "var(--text-muted)" }}>
+              {authView === "login" ? "First time creating?" : "Already have an account?"}{" "}
+              <button
+                style={{ background: "transparent", border: "none", color: "var(--primary)", cursor: "pointer", fontWeight: "700", display: "inline" }}
+                onClick={() => { setAuthView(authView === "login" ? "register" : "login"); setAuthErr(""); }}
+              >
+                {authView === "login" ? "Sign up" : "Log in"}
+              </button>
+            </p>
           </div>
         </div>
-      </nav>
 
-      <div style={{ flexGrow: 1, display: "flex", justifyContent: "center", alignItems: "center", padding: 20 }}>
-        <div className="cyber-panel" style={{ width: "100%", maxWidth: 440, padding: 35 }}>
-          <div className="cyber-header" style={{ justifyContent: "center", borderBottom: "none", marginBottom: 10 }}>
-            <h2 className="glitch-text" data-text="AniComic AI" style={{ fontSize: 32, fontWeight: 900, color: "var(--secondary)" }}>
-              AniComic AI
-            </h2>
+        {/* Right Side: Showcase Image */}
+        <div className="auth-image-col" style={{ 
+          background: "linear-gradient(135deg, var(--primary), #FF8C42)", 
+          display: "flex", 
+          justifyContent: "center", 
+          alignItems: "center",
+          position: "relative",
+          overflow: "hidden" 
+        }}>
+          {/* Subtle Background Waves */}
+          <svg style={{ position: "absolute", inset: 0, opacity: 0.15, width: "100%", height: "100%" }} viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M0,40 Q25,10 50,40 T100,40 L100,100 L0,100 Z" fill="#fff" />
+            <path d="M0,60 Q30,30 60,60 T100,60 L100,100 L0,100 Z" fill="#fff" />
+            <path d="M0,80 Q40,50 80,80 T100,80 L100,100 L0,100 Z" fill="#fff" />
+          </svg>
+
+          {/* Floating Image Box */}
+          <div style={{ 
+            position: "relative", 
+            width: "60%", 
+            aspectRatio: "3/4", 
+            borderRadius: 32, 
+            overflow: "hidden", 
+            boxShadow: "0 24px 48px rgba(0,0,0,0.2)",
+            border: "4px solid rgba(255,255,255,0.2)",
+            zIndex: 2
+          }}>
+            <img src="/assets/comic_reader.png" alt="Comic Reader" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }} />
           </div>
-          <p style={{ color: "var(--text-muted)", fontSize: 13, textAlign: "center", marginBottom: 30, letterSpacing: "0.5px" }}>
-            Cinematic Multi-Agent Manga & Storyboard Synthesizer
-          </p>
 
-          <form onSubmit={(e) => {
-            handleAuth(e);
-          }} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-            {authView === "register" && (
-              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <label style={{ fontSize: 11, color: "var(--secondary)", fontWeight: "800", letterSpacing: 1 }}>USERNAME</label>
-                <input style={inputStyle} type="text" placeholder="cyber_writer_99" value={userIn}
-                  onChange={e => setUserIn(e.target.value)} required />
-              </div>
-            )}
-            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <label style={{ fontSize: 11, color: "var(--secondary)", fontWeight: "800", letterSpacing: 1 }}>EMAIL ADDRESS</label>
-              <input style={inputStyle} type="email" placeholder="author@comicmind.ai" value={emailIn}
-                onChange={e => setEmailIn(e.target.value)} required />
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <label style={{ fontSize: 11, color: "var(--secondary)", fontWeight: "800", letterSpacing: 1 }}>PASSWORD</label>
-              <input style={inputStyle} type="password" placeholder="••••••••" value={passIn}
-                onChange={e => setPassIn(e.target.value)} required />
-            </div>
-            
-            {authErr && <p style={{ color: "var(--primary)", fontSize: 12, textAlign: "center", fontWeight: "600" }}>{authErr}</p>}
-            
-            <button className="cyber-btn" style={{ width: "100%", marginTop: 10, padding: 14 }} type="submit">
-              {authView === "login" ? "Enter Creative Studio" : "Assemble Account"}
-            </button>
-          </form>
-
-          <p style={{ marginTop: 24, textAlign: "center", fontSize: 12, color: "var(--text-muted)" }}>
-            {authView === "login" ? "First time creating?" : "Already have workspace?"}{" "}
-            <button
-              style={{ background: "transparent", border: "none", color: "var(--primary)", cursor: "pointer", fontWeight: "bold", textTransform: "uppercase" }}
-              onClick={() => { setAuthView(authView === "login" ? "register" : "login"); setAuthErr(""); }}
-            >
-              {authView === "login" ? "Register" : "Login"}
-            </button>
-          </p>
+          {/* Floating Badge */}
+          <div style={{
+            position: "absolute",
+            left: "15%",
+            top: "50%",
+            transform: "translateY(-50%)",
+            width: 72,
+            height: 72,
+            background: "#fff",
+            borderRadius: "50%",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            boxShadow: "0 12px 32px rgba(0,0,0,0.15)",
+            zIndex: 3
+          }}>
+            <Zap size={32} color="var(--primary)" />
+          </div>
         </div>
       </div>
     </div>
@@ -971,108 +1140,104 @@ export default function App() {
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
 
       {/* Navbar Banner */}
-      <nav style={{
-        position: "sticky", top: 0, zIndex: 100,
-        borderBottom: "1px solid var(--border-color)",
-        background: "rgba(255, 255, 255, 0.9)", backdropFilter: "blur(16px)",
-        padding: "16px 24px",
-      }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }} onClick={() => setView("dashboard")}>
-            <h1 className="glitch-text" style={{ fontSize: 22, color: "var(--secondary)", letterSpacing: "1px" }}>AniComic AI</h1>
-          </div>
-          
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }} className="no-print">
-            <button className={`cyber-btn secondary ${view === "lore" ? "active" : ""}`}
-              style={{ padding: "8px 14px", fontSize: 12 }}
-              onClick={() => setView(view === "lore" ? "dashboard" : "lore")}>
-              <Database size={13} style={{ marginRight: 6 }} />
-              Qdrant Lore Memory
-            </button>
-            <span style={{ color: "var(--text-muted)", fontSize: 13, display: "flex", alignItems: "center", gap: 8 }}>
-              <User size={13} style={{ color: "var(--secondary)" }} /> {username}
-            </span>
-            <button onClick={logout} title="Sign Out"
-              style={{ background: "transparent", border: "none", color: "var(--primary)", cursor: "pointer", display: "flex", alignItems: "center" }}>
-              <LogOut size={16} />
-            </button>
-          </div>
-        </div>
-      </nav>
+      {renderNavbar()}
 
       {/* Main Workspace Window */}
       <div style={{ flexGrow: 1, maxWidth: 1280, width: "100%", margin: "0 auto", padding: "30px 20px" }}>
 
         {/* ==================== VIEW 1: DASHBOARD ==================== */}
         {view === "dashboard" && (
-          <div className="dashboard-grid" style={{ display: "grid", gap: 30 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+            
 
-            {/* Left Column: Project workspaces catalog */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-              <h3 style={{ color: "var(--secondary)", display: "flex", alignItems: "center", gap: 10, fontSize: 16, fontWeight: 800 }}>
-                <FolderGit2 size={18} /> PROJECTS WORKSPACE MANAGER
-              </h3>
 
-              {projects.length === 0 ? (
-                <div className="cyber-panel" style={{
-                  padding: "60px 40px", textAlign: "center",
-                  borderStyle: "dashed", borderColor: "var(--border-color)",
-                  color: "var(--text-muted)", fontSize: 14
-                }}>
-                  No active projects. Upload technical materials or stories on the right to trigger the AI agent synthesiser.
-                </div>
-              ) : (
-                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  {projects.map(proj => (
-                    <div key={proj.id} className="cyber-panel">
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", marginBottom: 10 }}>
-                        <div>
-                          <h4 style={{ fontSize: 19, color: "var(--secondary)", fontWeight: 700 }}>{proj.title}</h4>
-                          <span style={{ fontSize: 11, color: "var(--text-muted)", display: "inline-block", marginTop: 4 }}>
-                            📄 Document Context: {proj.documentName}
+            <div className="dashboard-grid" style={{ display: "grid", gap: 32 }}>
+
+              {/* Left Column: Project workspaces catalog */}
+              <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+                <h3 style={{ color: "var(--text-heading)", display: "flex", alignItems: "center", gap: 12, fontSize: 20, fontWeight: 800, fontFamily: "var(--font-display)" }}>
+                  <div style={{ width: 36, height: 36, borderRadius: 10, background: "var(--primary)", display: "flex", justifyContent: "center", alignItems: "center", color: "#fff", boxShadow: "0 4px 12px rgba(255,69,69,0.3)" }}>
+                    <FolderGit2 size={18} />
+                  </div>
+                  Projects Workspace Manager
+                </h3>
+
+                {projects.length === 0 ? (
+                  <div style={{
+                    position: "relative", padding: "80px 40px", textAlign: "center",
+                    background: "linear-gradient(to bottom, #ffffff, var(--bg-warmest))",
+                    borderRadius: 24, border: "1px solid var(--border-color)",
+                    boxShadow: "var(--shadow-sm)", overflow: "hidden"
+                  }}>
+                    <div style={{ position: "absolute", left: "50%", top: 0, transform: "translateX(-50%)", width: "100%", height: "100%", background: "radial-gradient(circle at top, var(--primary-soft) 0%, transparent 70%)", pointerEvents: "none" }} />
+                    <div style={{ width: 80, height: 80, background: "#fff", borderRadius: 24, display: "flex", justifyContent: "center", alignItems: "center", margin: "0 auto 24px", boxShadow: "0 12px 32px rgba(255,69,69,0.15)", border: "1px solid rgba(255,69,69,0.1)", position: "relative", zIndex: 1, transform: "rotate(-3deg)" }}>
+                      <FolderGit2 size={36} style={{ color: "var(--primary)" }} />
+                    </div>
+                    <h4 style={{ color: "var(--text-heading)", fontSize: 22, fontWeight: 800, marginBottom: 12, fontFamily: "var(--font-display)", position: "relative", zIndex: 1 }}>Your Workspace is Empty</h4>
+                    <p style={{ maxWidth: 380, margin: "0 auto", lineHeight: 1.6, color: "var(--text-muted)", fontSize: 15, position: "relative", zIndex: 1 }}>Feed your raw documents or outline notes to the New Project Synthesizer on the right to ignite the swarm.</p>
+                  </div>
+                ) : (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                    {projects.map(proj => (
+                      <div key={proj.id} className="cyber-panel" style={{ borderRadius: 20 }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", marginBottom: 12 }}>
+                          <div>
+                            <h4 style={{ fontSize: 20, color: "var(--text-heading)", fontWeight: 800, fontFamily: "var(--font-display)" }}>{proj.title}</h4>
+                            <span style={{ fontSize: 12, color: "var(--text-muted)", display: "inline-block", marginTop: 4, fontWeight: 500 }}>
+                              📄 Document Context: {proj.documentName}
+                            </span>
+                          </div>
+                          <span className={`cyber-badge ${proj.status === "completed" ? "green" : proj.status === "generating" ? "cyan" : "pink"}`} style={{ padding: "6px 12px", borderRadius: 12, fontWeight: 700 }}>
+                            {proj.status}
                           </span>
                         </div>
-                        <span className={`cyber-badge ${proj.status === "completed" ? "green" : proj.status === "generating" ? "cyan" : "pink"}`} style={{ padding: "4px 8px" }}>
-                          {proj.status}
-                        </span>
+                        <p style={{ color: "var(--text-muted)", fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
+                          {proj.summary}
+                        </p>
+                        <button className="cyber-btn" style={{ borderRadius: 10, padding: "12px 20px" }} onClick={() => openComicStudio(proj)}>
+                          <BookOpen size={16} style={{ marginRight: 8 }} />
+                          {proj.status === "completed" ? "Launch Editor Canvas" : "Orchestrate Agent Swarm"}
+                        </button>
                       </div>
-                      <p style={{ color: "var(--text-muted)", fontSize: 13, lineHeight: 1.6, marginBottom: 18 }}>
-                        {proj.summary}
-                      </p>
-                      <button className="cyber-btn" onClick={() => openComicStudio(proj)}>
-                        <BookOpen size={14} style={{ marginRight: 8 }} />
-                        {proj.status === "completed" ? "Launch Editor Canvas" : "Orchestrate Agent Swarm"}
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+                    ))}
+                  </div>
+                )}
+              </div>
 
             {/* Right Column: Upload / Wizard & Generation Logs Terminal */}
             <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
               
               {/* Wizard Form */}
-              <div className="cyber-panel">
-                <div className="cyber-header">
-                  <h3>New Project Synthesizer</h3>
+              <div style={{ 
+                background: "#fff", 
+                borderRadius: 24, 
+                padding: "36px 40px",
+                border: "1px solid var(--border-color)",
+                boxShadow: "var(--shadow-lg)",
+                position: "relative",
+                overflow: "hidden"
+              }}>
+                <div style={{ position: "absolute", right: 0, top: 0, width: 6, height: 120, background: "var(--primary)", borderBottomLeftRadius: 8 }} />
+                
+                <div style={{ marginBottom: 32 }}>
+                  <h3 style={{ fontSize: 22, fontWeight: 900, color: "var(--text-heading)", fontFamily: "var(--font-display)", letterSpacing: "-0.5px" }}>New Project Synthesizer</h3>
+                  <p style={{ color: "var(--text-muted)", fontSize: 14, marginTop: 8, lineHeight: 1.6 }}>
+                    Feed raw document materials (PDF, TXT) or type outline notes to generate full anime-style comic dialogues.
+                  </p>
                 </div>
-                <p style={{ color: "var(--text-muted)", fontSize: 13, marginBottom: 20, lineHeight: 1.5 }}>
-                  Feed raw document materials (PDF, TXT) or type outline notes to generate full anime-style comic dialogues.
-                </p>
 
-                <form onSubmit={handleUpload} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                    <label style={{ fontSize: 11, color: "var(--secondary)", fontWeight: "800", letterSpacing: 0.5 }}>
+                <form onSubmit={handleUpload} style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    <label style={{ fontSize: 12, color: "var(--text-heading)", fontWeight: "700" }}>
                       MANGA SERIES TITLE
                     </label>
-                    <input style={inputStyle} type="text" placeholder="e.g. Prompt Engineering Basics"
+                    <input style={{...inputStyle, padding: "14px 16px", borderRadius: 12, background: "var(--bg-input)", border: "none", boxShadow: "inset 0 2px 4px rgba(0,0,0,0.02)"}} type="text" placeholder="e.g. Prompt Engineering Basics"
                       value={titleIn} onChange={e => setTitleIn(e.target.value)} required />
                   </div>
 
                   {/* Toggle: Drag-and-drop or Textbox context */}
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                    <label style={{ fontSize: 11, color: "var(--secondary)", fontWeight: "800", letterSpacing: 0.5 }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                    <label style={{ fontSize: 12, color: "var(--text-heading)", fontWeight: "700" }}>
                       INPUT CONTEXT METHOD
                     </label>
                     
@@ -1082,14 +1247,15 @@ export default function App() {
                       onDragLeave={handleDragLeave}
                       onDrop={handleDrop}
                       style={{
-                        border: isDragOver ? "2px dashed var(--accent)" : "1px dashed var(--border-color)",
-                        borderRadius: 8,
-                        padding: "24px 16px",
+                        border: isDragOver ? "2px dashed var(--primary)" : "2px dashed var(--border-color)",
+                        borderRadius: 16,
+                        padding: "40px 24px",
                         textAlign: "center",
-                        background: isDragOver ? "rgba(57,255,20,0.03)" : "rgba(0,240,255,0.01)",
+                        background: isDragOver ? "var(--primary-soft)" : "var(--bg-input)",
                         cursor: "pointer",
                         position: "relative",
-                        transition: "all 0.2s ease"
+                        transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                        transform: isDragOver ? "scale(1.02)" : "scale(1)"
                       }}
                     >
                       <input
@@ -1098,28 +1264,35 @@ export default function App() {
                         onChange={e => setFileIn(e.target.files ? e.target.files[0] : null)}
                         style={{ position: "absolute", inset: 0, opacity: 0, cursor: "pointer" }}
                       />
-                      <Upload size={24} style={{ color: fileIn ? "var(--accent)" : "var(--secondary)", marginBottom: 8 }} />
-                      <div style={{ fontSize: 12, fontWeight: "bold" }}>
-                        {fileIn ? fileIn.name : "DRAG & DROP PDF/TXT FILE"}
+                      <div style={{ 
+                        width: 56, height: 56, background: isDragOver ? "var(--primary)" : "#fff", 
+                        borderRadius: "50%", display: "flex", justifyContent: "center", alignItems: "center", 
+                        margin: "0 auto 16px", boxShadow: "var(--shadow-sm)", border: "1px solid var(--border-color)",
+                        transition: "all 0.3s ease", color: isDragOver ? "#fff" : "var(--primary)"
+                      }}>
+                        <Upload size={24} />
                       </div>
-                      <span style={{ fontSize: 10, color: "var(--text-muted)", display: "block", marginTop: 4 }}>
-                        OR CLICK TO BROWSE FILES (10MB limit)
+                      <div style={{ fontSize: 15, fontWeight: "700", color: "var(--text-heading)", marginBottom: 6 }}>
+                        {fileIn ? fileIn.name : "Drag & Drop PDF/TXT File"}
+                      </div>
+                      <span style={{ fontSize: 13, color: "var(--text-muted)", display: "block" }}>
+                        or click to browse files (10MB limit)
                       </span>
                     </div>
 
-                    <div style={{ textAlign: "center", fontSize: 11, color: "var(--text-muted)" }}>— OR —</div>
+                    <div style={{ textAlign: "center", fontSize: 12, color: "var(--text-muted)", fontWeight: 700, margin: "8px 0" }}>— OR —</div>
 
                     {/* TextArea */}
                     <textarea
                       placeholder="Type or paste your narrative notes, study material, code summaries, or company specs here..."
-                      style={{ ...inputStyle, minHeight: 100, resize: "vertical" }}
+                      style={{ ...inputStyle, minHeight: 120, resize: "vertical", padding: "16px", borderRadius: 12, background: "var(--bg-input)", border: "none", boxShadow: "inset 0 2px 4px rgba(0,0,0,0.02)" }}
                       value={textInput}
                       onChange={e => setTextInput(e.target.value)}
                       disabled={!!fileIn}
                     />
                   </div>
 
-                  <button className="cyber-btn" type="submit" disabled={uploading}>
+                  <button className="cyber-btn" type="submit" disabled={uploading} style={{ padding: "16px", fontSize: 16, borderRadius: 12, marginTop: 8 }}>
                     {uploading ? "Parsing input contents..." : "Synthesize Project Outline"}
                   </button>
                 </form>
@@ -1180,6 +1353,7 @@ export default function App() {
               )}
             </div>
 
+            </div>
           </div>
         )}
 
