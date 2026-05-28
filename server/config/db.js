@@ -1,7 +1,18 @@
 const mongoose = require("mongoose");
+const dns = require("dns");
 require("dotenv").config();
 
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/comicmind";
+
+// If using MongoDB Atlas (srv), configure DNS servers to prevent querySrv ECONNREFUSED in local networks
+if (MONGODB_URI.startsWith("mongodb+srv")) {
+  try {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+    console.log("Configured public DNS (8.8.8.8, 1.1.1.1) for MongoDB Atlas SRV resolution.");
+  } catch (dnsErr) {
+    console.warn("Unable to configure custom DNS servers:", dnsErr.message);
+  }
+}
 
 let isConnected = false;
 
